@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Roi et l'Horizon</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0f;
+      font-family: 'Georgia', serif;
+      color: #e8d9b0;
+    }
+
+    .card {
+      max-width: 560px;
+      width: 90%;
+      text-align: center;
+      padding: 3rem 2.5rem;
+      border: 1px solid #3a2e1e;
+      border-radius: 4px;
+      background: #11100e;
+      box-shadow: 0 0 60px rgba(200, 150, 40, 0.08);
+    }
+
+    .crown {
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+    }
+
+    .riddle {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #c8b080;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 1.2rem;
+      text-align: center;
+      background: #1a1810;
+      border: 1px solid #4a3d20;
+      border-radius: 3px;
+      color: #e8d9b0;
+      outline: none;
+      letter-spacing: 0.1em;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #c8a040;
+    }
+
+    button {
+      margin-top: 1.2rem;
+      padding: 0.7rem 2.5rem;
+      background: none;
+      border: 1px solid #c8a040;
+      border-radius: 3px;
+      color: #c8a040;
+      font-size: 1rem;
+      font-family: 'Georgia', serif;
+      cursor: pointer;
+      letter-spacing: 0.15em;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    button:hover {
+      background: #c8a040;
+      color: #0a0a0f;
+    }
+
+    .error {
+      margin-top: 1rem;
+      color: #a04040;
+      font-size: 0.9rem;
+      min-height: 1.2em;
+    }
+
+    /* Page accordée */
+    #granted {
+      display: none;
+      max-width: 560px;
+      width: 90%;
+      text-align: center;
+      padding: 3rem 2.5rem;
+      border: 1px solid #2e3a1e;
+      border-radius: 4px;
+      background: #0e110e;
+      box-shadow: 0 0 60px rgba(80, 200, 80, 0.06);
+    }
+
+    #granted .check {
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    #granted .access-msg {
+      font-size: 1.15rem;
+      color: #90c870;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .coords-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #607050;
+      margin-bottom: 0.6rem;
+    }
+
+    .coords {
+      font-size: 1.3rem;
+      letter-spacing: 0.12em;
+      color: #a0d880;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="challenge">
+    <div class="crown">♛</div>
+    <p class="riddle">
+      Pour voir l'horizon, le Roi doit justifier de son règne.<br>
+      Combien d'heures s'est-il écoulé depuis l'aube de sa vie&nbsp;?
+    </p>
+    <input type="text" id="answer" placeholder="···" autofocus autocomplete="off" />
+    <br>
+    <button onclick="check()">Soumettre</button>
+    <p class="error" id="error"></p>
+  </div>
+
+  <div id="granted">
+    <div class="check">✦</div>
+    <p class="access-msg">
+      Accès accordé.<br>
+      Le Roi peut maintenant quitter son château.
+    </p>
+    <p class="coords-label">Destination</p>
+    <p class="coords" id="coords">X &nbsp; Y</p>
+  </div>
+
+  <script>
+    const SECRET = 240000;
+
+    document.getElementById('answer').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') check();
+    });
+
+    function check() {
+      const val = document.getElementById('answer').value.trim().replace(/\s/g, '');
+      if (parseInt(val, 10) === SECRET) {
+        document.getElementById('challenge').style.display = 'none';
+        document.getElementById('granted').style.display = 'block';
+      } else {
+        document.getElementById('error').textContent = 'Le règne n\'est pas reconnu. Recommencez.';
+      }
+    }
+  </script>
+
+</body>
+</html>
